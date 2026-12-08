@@ -1,35 +1,21 @@
 <script setup lang="ts">
-import { storeToRefs } from 'pinia';
-import { useUserStore } from '@/store/user';
+import { ref } from 'vue';
 
-const userStore = useUserStore();
+import { getData } from '@/api/login';
 
-//storeToRefs 会跳过所有的 action 属性
-const { userInfo, token, newName } = storeToRefs(userStore);
+const id = ref(0);
 
-//action 属性直接解构
-const { updateUserInfo, updateAge, updateToken } = userStore;
-
-const handleUser = () => {
-  updateUserInfo({ name: 'lisi', age: 24 });
-};
-
-const handleAge = () => {
-  //userInfo是一个ref响应式引用，需通过.value取值
-  updateAge(userInfo.value.age + 1);
-};
-
-const handleToken = () => {
-  updateToken('23234');
+const submit = () => {
+  getData().then((res) => {
+    id.value = res.data.data.id;
+  });
 };
 </script>
+
 <template>
-  <div>
-    <div>姓名： {{ userInfo.name }} 年龄：{{ userInfo.age }}</div>
-    <div>token: {{ token }}</div>
-    <div>getter值：{{ newName }}</div>
-    <button @click="handleUser">更新用户</button>
-    <button @click="handleAge">更新年龄</button>
-    <button @click="handleToken">更新token</button>
+  <div class="home">
+    Home页面
+    {{ id }}
+    <button @click="submit">提交</button>
   </div>
 </template>
