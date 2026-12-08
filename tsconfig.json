@@ -1,0 +1,58 @@
+{
+  // 编译器选项的配置部分，包含了一系列编译器的设置
+  "compilerOptions": {
+    // 指定将代码编译为的目标JavaScript版本
+    "target": "es2023",
+    // 启用使用defineProperty定义类字段
+    "useDefineForClassFields": true,
+    // 指定编译后文件的模块格式，此处使用ES模块格式
+    "module": "esnext",
+    // 引入的类型定义文件，这里包括了ES最新特性和DOM接口的类型定义
+    "lib":["ESNext","DOM","DOM.Iterable"],
+    // 是否跳过对.d.ts文件的类型检查
+    "skipLibCheck": true,
+
+    /* 现代模块语法（推荐必开，TS5+） */
+    "verbatimModuleSyntax": true,
+
+    // 是否允许引入.ts拓展名的模块
+    "allowImportingTsExtensions": true,
+    // 是否允许导入模块的默认导出，即使模块没有export default语句
+    "allowSyntheticDefaultImports": true,
+    // 是否允许引入JSON文件作为模块
+    "resolveJsonModule": true,
+    // 是否要求所有文件都是ES模块
+    "isolatedModules": true,
+
+    /* 类型检查严格配置 */
+
+    // 开启所有严格的类型检查
+    "strict": true,
+    // 报告未使用的局部变量错误
+    "noUnusedLocals": true,
+    // 报告函数中未使用的参数的错误
+    "noUnusedParameters": true,
+    // 确保switch语句中的每个非空情况都包含break或其他终止语句
+    "noFallthroughCasesInSwitch": true,
+    // 强制所有代码分支都必须显式 return；如果函数存在某些分支没有返回值，TS 直接报类型错误
+    "noImplicitReturns": true,
+
+    /* 解析 & 路径 */
+
+    // 允许使用import语句引入使用export = 导出的内容
+    "esModuleInterop": true,
+    // 允许使用JavaScript文件
+    "allowJs": true,
+    // JSX代码的处理方式，这里设置为"preserve"，保留原始的JSX代码
+    "jsx": "preserve",
+
+    /* 输出 */
+    // 根配置不输出 js，仅做类型检查
+    "noEmit": true,
+  },
+  "files":[],
+  "references": [
+    {"path": "./tsconfig.app.json"},
+    {"path": "./tsconfig.node.json"}
+  ]
+}
